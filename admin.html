@@ -492,7 +492,7 @@
 
     /* ---------- toast ---------- */
     .toast {
-      position: fixed; z-index: 90; top: 16px; left: 50%;
+      position: fixed; z-index: 2000; top: 16px; left: 50%;
       transform: translateX(-50%) translateY(-90px);
       background: #172440; color: #fff; border-radius: 11px;
       padding: 11px 16px; font-size: 12px; font-weight: 700;
@@ -777,7 +777,6 @@
       margin-bottom: -5px; opacity: 0; transition: opacity .18s;
     }
     .gate-error.show { opacity: 1; }
-    .gate-card.shake { animation: gateShake .4s cubic-bezier(.36, .07, .19, .97); }
     @keyframes gateShake {
       10%, 90% { transform: translateX(-2px); }
       20%, 80% { transform: translateX(4px); }
@@ -814,7 +813,6 @@
       text-align: center; box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
       animation: gatePop .32s cubic-bezier(.2, .8, .3, 1.1);
     }
-    .forgot-card.shake { animation: gateShake .4s cubic-bezier(.36, .07, .19, .97); }
 
     .forgot-close {
       position: absolute; top: 12px; right: 12px;
@@ -861,7 +859,7 @@
     }
     .forgot-hint b { color: var(--ink); font-weight: 800; }
     @media (prefers-reduced-motion: reduce) {
-      .gate-card, .gate-card.shake { animation: none; }
+      .gate-card { animation: none; }
     }
   </style>
 </head>
@@ -936,7 +934,7 @@
       <div id="forgot-step-ask">
         <div class="forgot-q">What is Shankar's date of birth?</div>
         <div class="gate-field">
-          <input id="forgot-answer" type="text" placeholder="Enter answer (e.g. 2006)"
+          <input id="forgot-answer" type="text" placeholder="Enter answer (e.g. 2026)"
                  autocomplete="off" aria-label="Security answer">
         </div>
         <div id="forgot-error" class="gate-error" role="alert"></div>
@@ -1278,6 +1276,8 @@
     function showGate() {
       const overlay = $('#gate-overlay');
       if (!overlay) return;
+      const card = $('#gate-card');
+      if (card) card.classList.remove('shake');
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
       setTimeout(() => {
@@ -1328,6 +1328,7 @@
 
       function openForgot() {
         if (!forgotOverlay) return;
+        if (forgotCard) forgotCard.classList.remove('shake');
         forgotOverlay.classList.add('open');
         if (forgotStepAsk) forgotStepAsk.hidden = false;
         if (forgotStepShow) forgotStepShow.hidden = true;
@@ -1343,15 +1344,8 @@
       function submitForgot() {
         const ans = (forgotAnswer ? forgotAnswer.value : '').trim();
         if (ans !== SECURITY_ANSWER) {
-          if (forgotError) {
-            forgotError.textContent = 'Incorrect answer. Try again.';
-            forgotError.classList.add('show');
-          }
-          if (forgotCard) {
-            forgotCard.classList.remove('shake');
-            void forgotCard.offsetWidth;
-            forgotCard.classList.add('shake');
-          }
+          toast('Incorrect answer. Try again.');
+          shakeOnce(forgotCard);
           if (forgotAnswer) { forgotAnswer.value = ''; forgotAnswer.focus(); }
           return;
         }
@@ -1409,15 +1403,8 @@
           if (input) input.value = '';
           if (error) { error.textContent = ''; error.classList.remove('show'); }
         } else {
-          if (error) {
-            error.textContent = 'Incorrect password. Please try again.';
-            error.classList.add('show');
-          }
-          if (card) {
-            card.classList.remove('shake');
-            void card.offsetWidth;
-            card.classList.add('shake');
-          }
+          toast('Incorrect password. Please try again.');
+          shakeOnce(card);
           if (input) { input.value = ''; input.focus(); }
         }
       });
@@ -1896,6 +1883,38 @@
       el.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    /* One-shot shake via the Web Animations API. It animates `transform`
+       directly instead of swapping the CSS `animation` property, so the
+       card's own gatePop animation never restarts (that restart was the
+       blink after the shake). Also respects reduced-motion. */
+    function shakeOnce(el) {
+      if (!el || typeof el.animate !== 'function') return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      /* Cancel any shake still running from a rapid repeat click. */
+      try {
+        el.getAnimations().forEach((a) => { if (a.id === 'shake') a.cancel(); });
+      } catch (_) { /* getAnimations unsupported — ignore */ }
+
+      const anim = el.animate([
+        { transform: 'translateX(0)' },
+        { transform: 'translateX(-2px)' },
+        { transform: 'translateX(4px)' },
+        { transform: 'translateX(-6px)' },
+        { transform: 'translateX(6px)' },
+        { transform: 'translateX(-6px)' },
+        { transform: 'translateX(6px)' },
+        { transform: 'translateX(-6px)' },
+        { transform: 'translateX(4px)' },
+        { transform: 'translateX(-2px)' },
+        { transform: 'translateX(0)' }
+      ], {
+        duration: 400,
+        easing: 'cubic-bezier(.36, .07, .19, .97)'
+      });
+      anim.id = 'shake';
     }
 
     /* ------------------------------------------------------------
