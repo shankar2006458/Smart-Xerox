@@ -774,7 +774,7 @@
 
     .gate-error {
       min-height: 16px; font-size: 11.5px; font-weight: 700; color: var(--red);
-      margin-bottom: 8px; opacity: 0; transition: opacity .18s;
+      margin-bottom: -5px; opacity: 0; transition: opacity .18s;
     }
     .gate-error.show { opacity: 1; }
     .gate-card.shake { animation: gateShake .4s cubic-bezier(.36, .07, .19, .97); }
@@ -789,6 +789,77 @@
       margin-top: 16px; font-size: 10px; color: #94a0b2;
       font-weight: 700; letter-spacing: .3px;
     }
+
+    /* ---------- forgot-password link ---------- */
+    .gate-forgot-wrap { margin: -4px 0 2px; text-align: right; }
+    .gate-forgot {
+      border: 0; background: transparent;
+      color: var(--blue); font-size: 11.5px; font-weight: 800;
+      padding: 4px 2px; letter-spacing: .2px; cursor: pointer;
+    }
+    .gate-forgot:hover { text-decoration: underline; }
+
+    /* ---------- forgot-password modal ---------- */
+    .forgot-overlay {
+      position: fixed; inset: 0; z-index: 1100;
+      display: none; align-items: center; justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 20% 20%, #1a2b52 0%, #0d1730 45%, #070d1e 100%);
+    }
+    .forgot-overlay.open { display: flex; animation: fadeIn .18s ease-out; }
+
+    .forgot-card {
+      position: relative; background: #fff; border-radius: 22px;
+      padding: 28px 26px 24px; width: 100%; max-width: 400px;
+      text-align: center; box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+      animation: gatePop .32s cubic-bezier(.2, .8, .3, 1.1);
+    }
+    .forgot-card.shake { animation: gateShake .4s cubic-bezier(.36, .07, .19, .97); }
+
+    .forgot-close {
+      position: absolute; top: 12px; right: 12px;
+      width: 32px; height: 32px; border-radius: 9px;
+      border: 1px solid var(--line); background: #fff;
+      color: var(--muted); display: grid; place-items: center;
+      font-size: 18px; line-height: 1; cursor: pointer;
+      transition: color .18s, border-color .18s, background .18s;
+    }
+    .forgot-close:hover { color: var(--red); border-color: #f5c9c9; background: var(--red-soft); }
+
+    .forgot-icon {
+      width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 12px;
+      background: linear-gradient(135deg, #325cf4, #5379ff);
+      color: #fff; display: grid; place-items: center;
+      box-shadow: 0 12px 28px #325cf44d;
+    }
+    .forgot-icon svg { width: 26px; height: 26px; }
+
+    .forgot-q {
+      font-size: 14px; font-weight: 800; color: var(--ink);
+      margin: 4px 0 14px; letter-spacing: -.2px;
+    }
+
+    .forgot-password-box {
+      display: grid; gap: 4px;
+      padding: 16px 18px; margin: 4px 0 14px;
+      background: linear-gradient(135deg, #eef2ff, #e0e8ff);
+      border: 1px solid #cfdaff; border-radius: 14px;
+    }
+    .forgot-password-box small {
+      font-size: 9.5px; font-weight: 800; letter-spacing: 1.3px;
+      text-transform: uppercase; color: #5a6b86;
+    }
+    .forgot-password-box strong {
+      font-size: 20px; font-weight: 800; letter-spacing: -.4px;
+      color: var(--blue); word-break: break-all;
+      font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    }
+
+    .forgot-hint {
+      font-size: 11.5px; color: var(--muted); line-height: 1.55;
+      margin: 0 0 14px; font-weight: 600;
+    }
+    .forgot-hint b { color: var(--ink); font-weight: 800; }
     @media (prefers-reduced-motion: reduce) {
       .gate-card, .gate-card.shake { animation: none; }
     }
@@ -812,13 +883,16 @@
       <form id="gate-form" autocomplete="off">
         <div class="gate-field">
           <input id="gate-password" type="password" placeholder="Password"
-                 autocomplete="current-password" aria-label="Admin password" autofocus>
+                autocomplete="current-password" aria-label="Admin password" autofocus>
           <button type="button" id="gate-toggle" class="gate-toggle" aria-label="Show password">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
               <circle cx="12" cy="12" r="3"/>
             </svg>
           </button>
+        </div>
+        <div class="gate-forgot-wrap">
+          <button type="button" id="gate-forgot" class="gate-forgot">Forgot password?</button>
         </div>
         <div id="gate-error" class="gate-error" role="alert"></div>
         <button type="submit" class="btn full gate-btn">
@@ -839,6 +913,44 @@
       </button>
 
       <div class="gate-foot">Protected admin area · Local access only</div>
+    </div>
+  </div>
+
+  <!-- ================= forgot-password recovery modal ================= -->
+  <div id="forgot-overlay" class="forgot-overlay" role="presentation">
+    <div id="forgot-card" class="forgot-card" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+      <button type="button" id="forgot-close" class="forgot-close" aria-label="Close">×</button>
+
+      <div class="forgot-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="7.5" cy="15.5" r="5.5"/>
+          <path d="m21 2-9.6 9.6"/>
+          <path d="m15.5 7.5 3 3L22 7l-3-3"/>
+        </svg>
+      </div>
+
+      <div class="gate-eyebrow">SMART XEROX · RECOVERY</div>
+      <h2 id="forgot-title">Recover password</h2>
+      <p class="gate-sub">Answer the security question to reveal your current admin password.</p>
+
+      <div id="forgot-step-ask">
+        <div class="forgot-q">What is Shankar's date of birth?</div>
+        <div class="gate-field">
+          <input id="forgot-answer" type="text" placeholder="Enter answer (e.g. 2006)"
+                 autocomplete="off" aria-label="Security answer">
+        </div>
+        <div id="forgot-error" class="gate-error" role="alert"></div>
+        <button type="button" id="forgot-submit" class="btn full gate-btn">Reveal password</button>
+      </div>
+
+      <div id="forgot-step-show" hidden>
+        <div class="forgot-password-box">
+          <small>Your current admin password</small>
+          <strong id="forgot-password-value">—</strong>
+        </div>
+        <p class="forgot-hint">Use this password to unlock the console. You can change it later in <b>Settings → Admin password</b>.</p>
+        <button type="button" id="forgot-done" class="btn full gate-btn">Use this password</button>
+      </div>
     </div>
   </div>
 
@@ -1068,8 +1180,10 @@
      * Admin password (gate)
      * ---------------------------------------------------------- */
     const PASSWORD_KEY = 'smartxerox.admin.password.v1';
+    const PASSWORD_PLAIN_KEY = 'smartxerox.admin.plain.v1';
     const UNLOCK_KEY = 'smartxerox.admin.unlocked';
     const DEFAULT_PASSWORD = 'admin123';
+    const SECURITY_ANSWER = '2006';   // What is Shankar's date of birth?
 
     function hashPassword(str) {
       let h = 5381;
@@ -1100,10 +1214,58 @@
     function savePassword(plain) {
       try {
         localStorage.setItem(PASSWORD_KEY, hashPassword(String(plain)));
+        /* Store a reversible copy so the recovery flow can reveal the
+           plaintext. The login check still uses the one-way hash above. */
+        localStorage.setItem(PASSWORD_PLAIN_KEY, obfuscate(String(plain)));
         return true;
       } catch (_) {
         return false;
       }
+    }
+
+    /* ---------- reversible storage for password recovery ---------- */
+    const _OBF_KEY = 'smartxerox-recovery';
+
+    function obfuscate(str) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        out += String.fromCharCode(str.charCodeAt(i) ^ _OBF_KEY.charCodeAt(i % _OBF_KEY.length));
+      }
+      return btoa(unescape(encodeURIComponent(out)));
+    }
+
+    function deobfuscate(b64) {
+      try {
+        const str = decodeURIComponent(escape(atob(b64)));
+        let out = '';
+        for (let i = 0; i < str.length; i++) {
+          out += String.fromCharCode(str.charCodeAt(i) ^ _OBF_KEY.charCodeAt(i % _OBF_KEY.length));
+        }
+        return out;
+      } catch (_) { return ''; }
+    }
+
+    function getCurrentPasswordPlain() {
+      try {
+        const stored = localStorage.getItem(PASSWORD_PLAIN_KEY);
+        if (stored) {
+          const plain = deobfuscate(stored);
+          if (plain) return plain;
+        }
+      } catch (_) { /* ignore */ }
+      /* No stored plaintext — fall back only if still using the default. */
+      if (isDefaultPassword()) return DEFAULT_PASSWORD;
+      return '';
+    }
+
+    /* Auto-fill the plaintext slot on first run after this update so
+       the default password is recoverable without touching Settings. */
+    function ensurePlainBackfill() {
+      try {
+        if (!localStorage.getItem(PASSWORD_PLAIN_KEY) && isDefaultPassword()) {
+          localStorage.setItem(PASSWORD_PLAIN_KEY, obfuscate(DEFAULT_PASSWORD));
+        }
+      } catch (_) { /* ignore */ }
     }
 
     /* In-memory only: a page refresh always re-locks the console. */
@@ -1138,6 +1300,8 @@
       const card = $('#gate-card');
       const toggle = $('#gate-toggle');
 
+      ensurePlainBackfill();
+
       if (toggle && input) {
         toggle.addEventListener('click', () => {
           const showing = input.type === 'text';
@@ -1146,6 +1310,77 @@
             ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>'
             : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m1 1 22 22"/></svg>';
           input.focus();
+        });
+      }
+
+      /* ---------- forgot-password flow ---------- */
+      const forgotBtn    = $('#gate-forgot');
+      const forgotOverlay = $('#forgot-overlay');
+      const forgotCard   = $('#forgot-card');
+      const forgotClose  = $('#forgot-close');
+      const forgotAnswer = $('#forgot-answer');
+      const forgotError  = $('#forgot-error');
+      const forgotSubmit = $('#forgot-submit');
+      const forgotDone   = $('#forgot-done');
+      const forgotStepAsk  = $('#forgot-step-ask');
+      const forgotStepShow = $('#forgot-step-show');
+      const forgotPwValue  = $('#forgot-password-value');
+
+      function openForgot() {
+        if (!forgotOverlay) return;
+        forgotOverlay.classList.add('open');
+        if (forgotStepAsk) forgotStepAsk.hidden = false;
+        if (forgotStepShow) forgotStepShow.hidden = true;
+        if (forgotAnswer) forgotAnswer.value = '';
+        if (forgotError) { forgotError.textContent = ''; forgotError.classList.remove('show'); }
+        setTimeout(() => forgotAnswer && forgotAnswer.focus(), 120);
+      }
+
+      function closeForgot() {
+        if (forgotOverlay) forgotOverlay.classList.remove('open');
+      }
+
+      function submitForgot() {
+        const ans = (forgotAnswer ? forgotAnswer.value : '').trim();
+        if (ans !== SECURITY_ANSWER) {
+          if (forgotError) {
+            forgotError.textContent = 'Incorrect answer. Try again.';
+            forgotError.classList.add('show');
+          }
+          if (forgotCard) {
+            forgotCard.classList.remove('shake');
+            void forgotCard.offsetWidth;
+            forgotCard.classList.add('shake');
+          }
+          if (forgotAnswer) { forgotAnswer.value = ''; forgotAnswer.focus(); }
+          return;
+        }
+        const pw = getCurrentPasswordPlain();
+        if (forgotPwValue) {
+          forgotPwValue.textContent = pw || '(unavailable — set a new password from Settings)';
+        }
+        if (forgotStepAsk) forgotStepAsk.hidden = true;
+        if (forgotStepShow) forgotStepShow.hidden = false;
+      }
+
+      if (forgotBtn) forgotBtn.addEventListener('click', openForgot);
+      if (forgotClose) forgotClose.addEventListener('click', closeForgot);
+      if (forgotOverlay) {
+        forgotOverlay.addEventListener('click', (e) => {
+          if (e.target === forgotOverlay) closeForgot();
+        });
+      }
+      if (forgotSubmit) forgotSubmit.addEventListener('click', submitForgot);
+      if (forgotAnswer) {
+        forgotAnswer.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); submitForgot(); }
+        });
+      }
+      if (forgotDone) {
+        forgotDone.addEventListener('click', () => {
+          const pw = getCurrentPasswordPlain();
+          closeForgot();
+          if (pw && input) { input.value = pw; input.focus(); }
         });
       }
 
