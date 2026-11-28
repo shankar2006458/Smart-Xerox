@@ -615,10 +615,233 @@
     @media (max-width: 560px) {
       .pe-paper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
+    /* ---------- revenue report ---------- */
+    .rev-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .rev-tab {
+      border: 1.5px solid var(--line); background: #fff; border-radius: 100px;
+      padding: 9px 15px; font-size: 11.5px; font-weight: 800; color: #52617a;
+      transition: border-color .16s, background .16s, color .16s, box-shadow .16s;
+    }
+    .rev-tab:hover { border-color: #a9bdfc; color: var(--blue); }
+    .rev-tab.active { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 5px 13px #325cf42e; }
+
+    .rev-custom {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px 15px; margin-bottom: 16px; box-shadow: var(--card-shadow);
+    }
+    .rev-custom[hidden] { display: none; }
+    .rev-custom .field { display: grid; gap: 5px; flex: 1; min-width: 145px; }
+    .rev-custom label {
+      font-size: 9.5px; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; color: #94a0b2;
+    }
+    .rev-custom input[type="date"] {
+      width: 100%; border: 1.5px solid #dce4f0; border-radius: 10px;
+      padding: 10px 12px; background: #fff; color: var(--ink);
+      font-family: inherit; font-size: 12.5px; font-weight: 700;
+    }
+    .rev-custom input[type="date"]:focus {
+      border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px #325cf420;
+    }
+    .rev-custom .btn { flex: none; }
+
+    .rev-hero {
+      background: #fff; border: 1px solid var(--line); border-radius: 18px;
+      padding: 17px; box-shadow: var(--card-shadow); margin-bottom: 22px;
+    }
+    .rev-hero-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 15px;
+    }
+    .rev-hero-top .eyebrow { font-size: 9.5px; }
+    .rev-hero-top h2 { font-size: 19px; font-weight: 800; letter-spacing: -.6px; margin-top: 4px; }
+
+    .rev-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .rev-stat {
+      background: #fafcff; border: 1px solid #eef2f9; border-radius: 14px;
+      padding: 12px 13px; min-width: 0; display: grid; gap: 7px; justify-items: start;
+    }
+    .rev-stat-label {
+      font-size: 9px; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    }
+    .rev-stat-value {
+      font-size: clamp(16px, 4.6vw, 22px); font-weight: 800; letter-spacing: -.8px;
+      font-variant-numeric: tabular-nums; line-height: 1.1;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    }
+
+    .rev-extra {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px dashed #eef2f9;
+    }
+    .rev-extra > div { display: grid; gap: 3px; min-width: 0; }
+    .rev-extra small {
+      font-size: 9px; font-weight: 800; letter-spacing: .8px;
+      text-transform: uppercase; color: #94a0b2;
+    }
+    .rev-extra strong {
+      font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .rev-table { display: grid; gap: 8px; }
+    .rev-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; width: 100%; text-align: left;
+      background: #fff; border: 1px solid var(--line); border-radius: 15px;
+      padding: 12px 14px; box-shadow: var(--card-shadow);
+      transition: border-color .18s, box-shadow .18s;
+    }
+    .rev-row:hover { border-color: #cddbf7; box-shadow: 0 10px 26px #192c5314; }
+    .rev-row.active { border-color: #a9bdfc; box-shadow: 0 0 0 3px #325cf41a; }
+    .rev-row-name { display: grid; gap: 2px; min-width: 98px; font-size: 12.5px; font-weight: 800; color: var(--ink); }
+    .rev-row-name small { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+    .rev-row-metrics { display: flex; gap: 18px; flex-wrap: wrap; }
+    .rev-metric { display: grid; gap: 2px; }
+    .rev-metric small { font-size: 9px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: #94a0b2; }
+    .rev-metric b { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.2px; color: var(--ink); }
+
+    .rev-mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .rev-mini > div { background: #fafcff; border: 1px solid #eef2f9; border-radius: 12px; padding: 10px 12px; display: grid; gap: 3px; min-width: 0; }
+    .rev-mini small { font-size: 9px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: #94a0b2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rev-mini strong { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    
+        /* ---------- password gate ---------- */
+    .gate-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #1a2b52 0%, #0d1730 45%, #070d1e 100%);
+    }
+    .gate-overlay.open { display: flex; }
+
+    .gate-bg-orb {
+      position: absolute; border-radius: 50%; filter: blur(90px);
+      opacity: .35; pointer-events: none;
+    }
+    .gate-bg-orb-1 { width: 400px; height: 400px; background: #325cf4; top: -140px; left: -140px; }
+    .gate-bg-orb-2 { width: 340px; height: 340px; background: #7c5cff; bottom: -110px; right: -90px; }
+
+    .gate-card {
+      position: relative; background: #fff; border-radius: 24px;
+      padding: 34px 30px 26px; width: 100%; max-width: 400px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .06);
+      animation: gatePop .34s cubic-bezier(.2, .8, .3, 1.1);
+    }
+    @keyframes gatePop {
+      from { transform: translateY(16px) scale(.97); opacity: 0; }
+      to   { transform: none; opacity: 1; }
+    }
+
+    .gate-icon {
+      width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 16px;
+      background: linear-gradient(135deg, #325cf4, #5379ff);
+      color: #fff; display: grid; place-items: center;
+      box-shadow: 0 12px 28px #325cf44d;
+    }
+    .gate-icon svg { width: 28px; height: 28px; }
+    .gate-eyebrow {
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--blue); font-weight: 800; margin-bottom: 6px;
+    }
+    .gate-card h2 { font-size: 22px; font-weight: 800; letter-spacing: -.7px; }
+    .gate-sub {
+      font-size: 12.5px; color: var(--muted); font-weight: 600;
+      line-height: 1.55; margin: 6px 0 20px;
+    }
+
+    .gate-field { position: relative; display: flex; align-items: center; margin-bottom: 12px; }
+    .gate-field input {
+      width: 100%; border: 1.5px solid #dce4f0; border-radius: 12px;
+      padding: 13px 46px 13px 15px; font-size: 14px; font-weight: 700;
+      font-family: inherit; color: var(--ink); background: #fff;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .gate-field input:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 4px #325cf420; }
+
+    .gate-toggle {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      border: 0; background: transparent; color: #94a0b2; padding: 6px;
+      border-radius: 8px; display: grid; place-items: center;
+    }
+    .gate-toggle:hover { color: var(--blue); background: #eef2ff; }
+    .gate-toggle svg { width: 17px; height: 17px; }
+
+    .gate-error {
+      min-height: 16px; font-size: 11.5px; font-weight: 700; color: var(--red);
+      margin-bottom: 8px; opacity: 0; transition: opacity .18s;
+    }
+    .gate-error.show { opacity: 1; }
+    .gate-card.shake { animation: gateShake .4s cubic-bezier(.36, .07, .19, .97); }
+    @keyframes gateShake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
+    }
+    .gate-btn { padding: 13px 17px; font-size: 13px; }
+    .gate-foot {
+      margin-top: 16px; font-size: 10px; color: #94a0b2;
+      font-weight: 700; letter-spacing: .3px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gate-card, .gate-card.shake { animation: none; }
+    }
   </style>
 </head>
 
 <body>
+  <div id="gate-overlay" class="gate-overlay">
+    <div class="gate-bg-orb gate-bg-orb-1"></div>
+    <div class="gate-bg-orb gate-bg-orb-2"></div>
+    <div class="gate-card" id="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="gate-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <div class="gate-eyebrow">SMART XEROX · ADMIN</div>
+      <h2 id="gate-title">Welcome back</h2>
+      <p class="gate-sub">Enter your password to open the admin console.</p>
+      <form id="gate-form" autocomplete="off">
+        <div class="gate-field">
+          <input id="gate-password" type="password" placeholder="Password"
+                 autocomplete="current-password" aria-label="Admin password" autofocus>
+          <button type="button" id="gate-toggle" class="gate-toggle" aria-label="Show password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div id="gate-error" class="gate-error" role="alert"></div>
+        <button type="submit" class="btn full gate-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Unlock dashboard
+        </button>
+      </form>
+
+      <button type="button" id="gate-back" class="btn ghost full gate-btn" style="margin-top:8px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"/>
+          <path d="m12 19-7-7 7-7"/>
+        </svg>
+        Go back
+      </button>
+
+      <div class="gate-foot">Protected admin area · Local access only</div>
+    </div>
+  </div>
+
   <div class="app">
     <!-- ================= sidebar (desktop) ================= -->
     <aside class="side">
@@ -773,7 +996,9 @@
       box: '<path d="m21 8-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
       eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
       database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-      bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'
+      bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+      lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      eyeOff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m1 1 22 22"/>'
     };
 
     function icon(name, size = 18) {
@@ -840,6 +1065,130 @@
     const POLL_MS = 5000;
 
     /* ------------------------------------------------------------
+     * Admin password (gate)
+     * ---------------------------------------------------------- */
+    const PASSWORD_KEY = 'smartxerox.admin.password.v1';
+    const UNLOCK_KEY = 'smartxerox.admin.unlocked';
+    const DEFAULT_PASSWORD = 'admin123';
+
+    function hashPassword(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+      return h.toString(16).padStart(8, '0') + '-' + str.length;
+    }
+
+    function getPasswordHash() {
+      try {
+        return localStorage.getItem(PASSWORD_KEY) || hashPassword(DEFAULT_PASSWORD);
+      } catch (_) {
+        return hashPassword(DEFAULT_PASSWORD);
+      }
+    }
+
+    function isDefaultPassword() {
+      try {
+        return !localStorage.getItem(PASSWORD_KEY);
+      } catch (_) {
+        return true;
+      }
+    }
+
+    function verifyPassword(plain) {
+      return hashPassword(String(plain || '')) === getPasswordHash();
+    }
+
+    function savePassword(plain) {
+      try {
+        localStorage.setItem(PASSWORD_KEY, hashPassword(String(plain)));
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    /* In-memory only: a page refresh always re-locks the console. */
+    let _unlocked = false;
+
+    function isUnlocked() { return _unlocked; }
+
+    function setUnlocked(v) { _unlocked = !!v; }
+
+    function showGate() {
+      const overlay = $('#gate-overlay');
+      if (!overlay) return;
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => {
+        const input = $('#gate-password');
+        if (input) { input.value = ''; input.focus(); }
+      }, 120);
+    }
+
+    function hideGate() {
+      const overlay = $('#gate-overlay');
+      if (overlay) overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function bindGate() {
+      const form = $('#gate-form');
+      if (!form) return;
+      const input = $('#gate-password');
+      const error = $('#gate-error');
+      const card = $('#gate-card');
+      const toggle = $('#gate-toggle');
+
+      if (toggle && input) {
+        toggle.addEventListener('click', () => {
+          const showing = input.type === 'text';
+          input.type = showing ? 'password' : 'text';
+          toggle.innerHTML = showing
+            ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>'
+            : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m1 1 22 22"/></svg>';
+          input.focus();
+        });
+      }
+
+      /* Go-back: try to close the tab, else return to the previous page. */
+      const backBtn = $('#gate-back');
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          window.close();                                /* works only for script-opened tabs */
+          setTimeout(() => {
+            if (window.closed) return;                   /* closed successfully */
+            if (window.history.length > 1) {
+              window.history.back();                     /* normal navigation away */
+            } else {
+              window.location.replace('about:blank');    /* no history at all */
+            }
+          }, 120);
+        });
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const value = input ? input.value : '';
+        if (verifyPassword(value)) {
+          setUnlocked(true);
+          hideGate();
+          if (input) input.value = '';
+          if (error) { error.textContent = ''; error.classList.remove('show'); }
+        } else {
+          if (error) {
+            error.textContent = 'Incorrect password. Please try again.';
+            error.classList.add('show');
+          }
+          if (card) {
+            card.classList.remove('shake');
+            void card.offsetWidth;
+            card.classList.add('shake');
+          }
+          if (input) { input.value = ''; input.focus(); }
+        }
+      });
+    }
+
+    /* ------------------------------------------------------------
      * 3. State
      * ---------------------------------------------------------- */
     const state = {
@@ -862,7 +1211,13 @@
       /* drawer document hydration */
       drawerToken: 0,
       drawerBlobs: {},
-      blobCache: new Map()
+      blobCache: new Map(),
+
+      /* revenue report */
+      revRange: 'today',
+      revFrom: '',
+      revTo: '',
+      revCustomApplied: false
     };
 
     let pendingConfirm = null;
@@ -1317,8 +1672,11 @@
       const restoreSearch = active && active.id === 'order-search';
       const caret = restoreSearch ? active.selectionStart : null;
 
-      /* Navigation highlighting (the "All orders" page keeps Orders lit) */
-      const navKey = state.view === 'all-orders' ? 'orders' : state.view;
+      /* Navigation highlighting (sub-pages keep their parent tab lit) */
+      const navKey =
+        state.view === 'all-orders' ? 'orders' :
+        state.view === 'revenue'     ? 'settings' :
+        state.view;
       $$('[data-nav]').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.nav === navKey);
       });
@@ -1341,12 +1699,14 @@
         case 'orders':     view.innerHTML = ordersView(); break;
         case 'all-orders': view.innerHTML = ordersView('all'); break;
         case 'settings':   view.innerHTML = settingsView(); break;
+        case 'revenue':    view.innerHTML = revenueView(); break;
         default:           view.innerHTML = dashboardView();
       }
 
       renderDrawer();
       hydrateIcons(view);
-      if (state.view === 'settings') bindPricingEditor();
+      if (state.view === 'settings') { bindPricingEditor(); bindRevenueEntry(); bindPasswordForm(); }
+      else if (state.view === 'revenue') bindRevenuePage();
 
       if (restoreSearch) {
         const input = $('#order-search');
@@ -1713,6 +2073,9 @@
       const updated = pricing.updatedAt ? fmt(pricing.updatedAt) : 'Using defaults';
       const paperSizes = ['A4', 'A3', 'A5', 'Letter', 'Legal'];
 
+      const todayBounds = revBounds('today');
+      const todayRev = revenueStats(todayBounds.from, todayBounds.to);
+
       return `
         ${errorBanner()}
 
@@ -1802,6 +2165,74 @@
 
         <div class="card">
           <div class="card-head">
+            <span class="ch-ic ch-green">${icon('banknote', 15)}</span>
+            <div style="flex:1;min-width:0">
+              <h3>Revenue &amp; performance</h3>
+              <p class="hint" style="margin:2px 0 0">Orders, collections and completed jobs for today, this week, this month, this year — or any custom dates you pick.</p>
+            </div>
+          </div>
+
+          <div class="rev-mini">
+            <div><small>Orders today</small><strong>${todayRev.orders}</strong></div>
+            <div><small>Collected today</small><strong>${money(todayRev.collected)}</strong></div>
+            <div><small>Completed today</small><strong>${todayRev.completed}</strong></div>
+          </div>
+
+          <div class="row-actions" style="margin-top:12px">
+            <button class="btn" id="rev-open-btn">${icon('banknote', 15)} Open revenue report</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="ch-ic ch-violet">${icon('lock', 15)}</span>
+            <div style="flex:1;min-width:0">
+              <h3>Admin password</h3>
+              <p class="hint" style="margin:2px 0 0">
+                ${isDefaultPassword()
+                  ? '<strong>You are using the default password.</strong> Set a new one below to lock this console.'
+                  : 'Change the password required to open this admin console.'}
+              </p>
+            </div>
+          </div>
+          <form id="password-form" class="price-editor" autocomplete="off" style="margin-top:14px">
+            <div class="pe-field">
+              <label for="pw-current">Current password</label>
+              <div class="pe-input-wrap">
+                <input id="pw-current" class="pe-input" type="password"
+                       placeholder="Enter current password" autocomplete="current-password">
+              </div>
+            </div>
+            <div class="pe-grid">
+              <div class="pe-field">
+                <label for="pw-new">New password</label>
+                <div class="pe-input-wrap">
+                  <input id="pw-new" class="pe-input" type="password"
+                         placeholder="At least 4 characters" autocomplete="new-password">
+                </div>
+              </div>
+              <div class="pe-field">
+                <label for="pw-confirm">Confirm new password</label>
+                <div class="pe-input-wrap">
+                  <input id="pw-confirm" class="pe-input" type="password"
+                         placeholder="Repeat new password" autocomplete="new-password">
+                </div>
+              </div>
+            </div>
+            <div class="pe-actions">
+              <button type="submit" class="btn">${icon('check', 15)} Update password</button>
+              <button type="button" class="btn ghost" id="pw-lock-now">${icon('lock', 15)} Lock now</button>
+            </div>
+            <div class="pe-footnote">
+              ${isDefaultPassword()
+                ? 'Default password is <strong>admin123</strong> — change it now!'
+                : 'Forgot it? Clear site data to reset back to <strong>admin123</strong>.'}
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
             <span class="ch-ic ch-violet">${icon('printer', 15)}</span>
             <div style="flex:1;min-width:0">
               <h3>Customer profile on this device</h3>
@@ -1862,6 +2293,53 @@
           </div>
         </div>
       `;
+    }
+
+        function bindPasswordForm() {
+      const form = $('#password-form');
+      if (!form) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const current = ($('#pw-current') || {}).value || '';
+        const next = ($('#pw-new') || {}).value || '';
+        const confirm = ($('#pw-confirm') || {}).value || '';
+
+        if (!verifyPassword(current)) {
+          toast('Current password is incorrect.');
+          const el = $('#pw-current'); if (el) { el.focus(); el.select(); }
+          return;
+        }
+        if (next.length < 4) {
+          toast('New password must be at least 4 characters.');
+          const el = $('#pw-new'); if (el) el.focus();
+          return;
+        }
+        if (next !== confirm) {
+          toast('New passwords do not match.');
+          const el = $('#pw-confirm'); if (el) el.focus();
+          return;
+        }
+        if (next === current) {
+          toast('New password must be different from the current one.');
+          return;
+        }
+        if (!savePassword(next)) {
+          toast('Could not save the new password.');
+          return;
+        }
+        form.reset();
+        toast('Password updated successfully.');
+        render();
+      });
+
+      const lockNow = $('#pw-lock-now');
+      if (lockNow) {
+        lockNow.addEventListener('click', () => {
+          setUnlocked(false);
+          showGate();
+        });
+      }
     }
 
     /* ------------------------------------------------------------
@@ -1948,6 +2426,254 @@
           toast('Defaults loaded — tap “Save pricing” to apply them.');
         });
       }
+    }
+
+    /* ------------------------------------------------------------
+     * 11b. Revenue report
+     * ---------------------------------------------------------- */
+    const REV_PERIODS = [
+      { key: 'today',  label: 'Today' },
+      { key: 'week',   label: 'This week' },
+      { key: 'month',  label: 'This month' },
+      { key: 'year',   label: 'This year' },
+      { key: 'custom', label: 'Custom' }
+    ];
+
+    const startOfDay   = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+    const endOfDay     = (d) => { const x = new Date(d); x.setHours(23, 59, 59, 999); return x; };
+    const startOfWeek  = (d) => { const x = startOfDay(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+    const startOfMonth = (d) => { const x = startOfDay(d); x.setDate(1); return x; };
+    const startOfYear  = (d) => { const x = startOfDay(d); x.setMonth(0, 1); return x; };
+
+    const ymdToDate = (s) => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '').trim());
+      if (!m) return null;
+      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return isNaN(d.getTime()) ? null : d;
+    };
+
+    const toYMD = (d) => {
+      const p = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    };
+
+    /* Custom period defaults to the last 7 days until the admin picks dates. */
+    function customRangeDates() {
+      const now = new Date();
+      const fallbackTo = startOfDay(now);
+      const fallbackFrom = new Date(fallbackTo);
+      fallbackFrom.setDate(fallbackFrom.getDate() - 6);
+
+      let a = ymdToDate(state.revFrom) || fallbackFrom;
+      let b = ymdToDate(state.revTo) || fallbackTo;
+      if (a > b) { const t = a; a = b; b = t; }
+      return { from: startOfDay(a), to: endOfDay(b) };
+    }
+
+    function revBounds(key) {
+      const now = new Date();
+      if (key === 'week')   return { from: startOfWeek(now),  to: endOfDay(now) };
+      if (key === 'month')  return { from: startOfMonth(now), to: endOfDay(now) };
+      if (key === 'year')   return { from: startOfYear(now),  to: endOfDay(now) };
+      if (key === 'custom') return customRangeDates();
+      return { from: startOfDay(now), to: endOfDay(now) };
+    }
+
+    function revenueStats(from, to) {
+      const inRange = state.orders.filter((o) => {
+        const d = toDate(o.created);
+        return d && d >= from && d <= to;
+      });
+      const live = inRange.filter((o) => statusOf(o) !== 'Cancelled');
+      const ordered = live.reduce((sum, o) => sum + amountOf(o), 0);
+      const collected = live
+        .filter((o) => paymentStatusOf(o) === 'Paid')
+        .reduce((sum, o) => sum + amountOf(o), 0);
+
+      return {
+        orders: inRange.length,
+        collected,
+        completed: inRange.filter((o) => statusOf(o) === 'Completed').length,
+        ordered,
+        outstanding: Math.max(0, ordered - collected),
+        cancelled: inRange.length - live.length
+      };
+    }
+
+    function revRangeLabel(key, from, to) {
+      if (key === 'today') return from.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+      if (key === 'month') return from.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+      if (key === 'year')  return String(from.getFullYear());
+      const a = from.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      const b = to.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      return a + ' – ' + b;
+    }
+
+    function revenueView() {
+      const key = state.revRange || 'today';
+      const bounds = revBounds(key);
+      const s = revenueStats(bounds.from, bounds.to);
+      const custom = customRangeDates();
+      const todayYMD = toYMD(new Date());
+
+      const rows = REV_PERIODS.map((p) => {
+        const b = revBounds(p.key);
+        const st = revenueStats(b.from, b.to);
+        return `
+          <button class="rev-row ${p.key === key ? 'active' : ''}" data-range="${p.key}">
+            <span class="rev-row-name">
+              ${esc(p.label)}
+              <small>${esc(revRangeLabel(p.key, b.from, b.to))}</small>
+            </span>
+            <span class="rev-row-metrics">
+              <span class="rev-metric"><small>Orders</small><b>${st.orders}</b></span>
+              <span class="rev-metric"><small>Collected</small><b>${money(st.collected)}</b></span>
+              <span class="rev-metric"><small>Completed</small><b>${st.completed}</b></span>
+            </span>
+          </button>`;
+      }).join('');
+
+      return `
+        ${errorBanner()}
+
+        <div class="page-head">
+          <div>
+            <button class="mini back-btn" id="rev-back">${icon('arrowLeft', 13)} Back to settings</button>
+            <div class="eyebrow" style="margin-top:12px">SMART XEROX · ADMIN</div>
+            <h1>Revenue</h1>
+            <p>Orders, collections and completed jobs — pick a period to see how the shop is doing.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn ghost" id="rev-refresh">${icon('refresh', 15)} Refresh</button>
+          </div>
+        </div>
+
+        <div class="rev-tabs">
+          ${REV_PERIODS.map((p) => `
+            <button class="rev-tab ${p.key === key ? 'active' : ''}" data-range="${p.key}">${esc(p.label)}</button>
+          `).join('')}
+        </div>
+
+        <div class="rev-custom" ${key === 'custom' ? '' : 'hidden'}>
+          <div class="field">
+            <label for="rev-from">From</label>
+            <input type="date" id="rev-from" value="${esc(toYMD(custom.from))}" max="${esc(todayYMD)}">
+          </div>
+          <div class="field">
+            <label for="rev-to">To</label>
+            <input type="date" id="rev-to" value="${esc(toYMD(custom.to))}" max="${esc(todayYMD)}">
+          </div>
+          ${state.revCustomApplied
+            ? `<button class="btn ghost" id="rev-clear">${icon('x', 15)} Clear</button>`
+            : `<button class="btn" id="rev-apply">${icon('check', 15)} Apply</button>`}
+        </div>
+
+        <div class="rev-hero">
+          <div class="rev-hero-top">
+            <div>
+              <div class="eyebrow">SELECTED PERIOD</div>
+              <h2>${esc(revRangeLabel(key, bounds.from, bounds.to))}</h2>
+            </div>
+            <span class="sbadge ${s.orders ? 'printing' : 'completed'}">${s.orders} order${s.orders === 1 ? '' : 's'}</span>
+          </div>
+
+          <div class="rev-stats">
+            <div class="rev-stat">
+              <span class="stat-ic">${icon('box', 15)}</span>
+              <div class="rev-stat-label">Orders</div>
+              <div class="rev-stat-value">${s.orders}</div>
+            </div>
+            <div class="rev-stat">
+              <span class="stat-ic green">${icon('banknote', 15)}</span>
+              <div class="rev-stat-label">Collected</div>
+              <div class="rev-stat-value">${money(s.collected)}</div>
+            </div>
+            <div class="rev-stat">
+              <span class="stat-ic amber">${icon('checkCircle', 15)}</span>
+              <div class="rev-stat-label">Completed</div>
+              <div class="rev-stat-value">${s.completed}</div>
+            </div>
+          </div>
+
+          <div class="rev-extra">
+            <div><small>Ordered value</small><strong>${money(s.ordered)}</strong></div>
+            <div><small>Outstanding</small><strong>${money(s.outstanding)}</strong></div>
+            <div><small>Cancelled</small><strong>${s.cancelled}</strong></div>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>Compare periods</h2>
+            <small>Tap a row to switch the report above</small>
+          </div>
+          <div class="rev-table">${rows}</div>
+        </section>
+      `;
+    }
+
+    /* Buttons are bound directly (not via data-act) so the new page
+       never touches the existing action switch. */
+    function bindRevenueEntry() {
+      const btn = $('#rev-open-btn');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        state.revRange = 'today';
+        state.view = 'revenue';
+        render();
+      });
+    }
+
+    function bindRevenuePage() {
+      const back = $('#rev-back');
+      if (back) back.addEventListener('click', () => {
+        state.view = 'settings';
+        render();
+      });
+
+      const refresh = $('#rev-refresh');
+      if (refresh) refresh.addEventListener('click', () => {
+        loadAll().then(render).catch(() => render());
+      });
+
+      const selectRange = (key) => {
+        if (!key) return;
+        state.revRange = key;
+        /* Re-entering a period always starts unapplied, so the custom
+           section shows "Apply" again until the admin confirms. */
+        state.revCustomApplied = false;
+        render();
+      };
+
+      $$('.rev-tab').forEach((tab) => tab.addEventListener('click', () => selectRange(tab.dataset.range)));
+      $$('.rev-row').forEach((row) => row.addEventListener('click', () => selectRange(row.dataset.range)));
+
+      const fromEl = $('#rev-from');
+      const toEl = $('#rev-to');
+
+      const apply = () => {
+        if (fromEl) state.revFrom = fromEl.value;
+        if (toEl) state.revTo = toEl.value;
+        state.revRange = 'custom';
+        state.revCustomApplied = true;   /* ← turns Apply into Clear */
+        render();
+      };
+
+      const clear = () => {
+        state.revFrom = '';
+        state.revTo = '';
+        state.revRange = 'custom';
+        state.revCustomApplied = false;  /* ← turns Clear back into Apply */
+        render();
+      };
+
+      const applyBtn = $('#rev-apply');
+      if (applyBtn) applyBtn.addEventListener('click', apply);
+      const clearBtn = $('#rev-clear');
+      if (clearBtn) clearBtn.addEventListener('click', clear);
+
+      if (fromEl) fromEl.addEventListener('change', apply);
+      if (toEl) toEl.addEventListener('change', apply);
     }
 
     /* ------------------------------------------------------------
@@ -3118,6 +3844,20 @@
     boot().catch((err) => {
       console.error('[admin] boot failed', err);
       toast('Could not start the admin console.');
+    });
+    /* ---------- init password gate ---------- */
+    bindGate();
+    if (!isUnlocked()) showGate();
+
+    /* ---------- refresh / close confirmation ----------
+       Fires when the admin tries to reload, close or navigate away
+       while the console is unlocked. Browsers show their own generic
+       "Leave site?" dialog — custom text is not allowed by design. */
+    window.addEventListener('beforeunload', (e) => {
+      if (!isUnlocked()) return;
+      e.preventDefault();
+      e.returnValue = '';
+      return '';
     });
   </script>
 </body>
