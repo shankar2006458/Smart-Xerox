@@ -1041,6 +1041,22 @@
       .dz-icon svg { width: 32px; height: 32px; }
       .dropzone h2 { font-size: 20px; font-weight: 800; letter-spacing: -.5px; margin: 0 0 7px; }
       .dropzone p { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
+      .dropzone .dz-credit {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: -10px 0 22px;
+        padding: 5px 13px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .4px;
+        color: #5a6b86;
+        background: #eef2ff;
+        border: 1px solid #dbe4ff;
+        border-radius: 100px;
+        white-space: nowrap;
+      }
+      .dropzone .dz-credit span { color: var(--blue); font-weight: 800; }
       .dz-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
       .dz-formats { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 22px; }
       .dz-formats span { font-size: 10px; font-weight: 800; letter-spacing: .8px; color: #94a0b2; background: #eef2f9; border-radius: 6px; padding: 5px 9px; }
@@ -1960,6 +1976,31 @@
 
       const icons = () => { try { if (window.lucide) lucide.createIcons(); } catch (_) {} };
 
+/* -------------------- hidden admin access (3-tap on logo) --------- */
+const ADMIN_URL = 'admin.html'; // renamed file
+
+(function setupAdminGate() {
+  const GAP_MS = 900;          // max time between taps
+  const TAPS_REQUIRED = 3;     // how many taps to unlock
+  let taps = [];
+
+  document.addEventListener('click', (e) => {
+    const brand = e.target.closest('.brand');
+    if (!brand) return;
+
+    const now = Date.now();
+    taps = taps.filter(t => now - t < GAP_MS);
+    taps.push(now);
+
+    if (taps.length >= TAPS_REQUIRED) {
+      taps = [];
+      toast('Opening admin…');
+      // small delay so the toast is visible, then open in a NEW TAB
+      setTimeout(() => { window.open(ADMIN_URL, '_blank', 'noopener'); }, 250);
+    }
+  });
+})();
+
       /* -------------------- app state ----------------------------------- */
       const state = {
         view: 'home',
@@ -2531,6 +2572,7 @@ function loadPricing() {
                 <div class="eyebrow">WELCOME TO SMART XEROX</div>
                 <h1>Let's get printing.</h1>
                 <p>Upload a document to get started — customize your settings and grab a queue number in seconds.</p>
+<p class="dz-credit">Developed By <span>~ Shankar Prasad Pyke</span></p>
               </div>
             </section>
 
